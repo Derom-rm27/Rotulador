@@ -225,26 +225,26 @@ function App() {
             onRemoveAnnotation={(id) => setAnnotations((current) => current.filter((item) => item.id !== id))}
             onStep={handleStep}
           />
+        </div>
 
+        <aside className="side-column" aria-label="Configuracion del dataset">
+          <LabelEditor
+            draft={draft}
+            duplicateKey={duplicateKey}
+            isCapturing={isCapturing}
+            onCapture={() => setIsCapturing(true)}
+            onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
+            onNew={handleNew}
+            onSave={handleSave}
+          />
           <LabelTable
             labels={labels}
             selectedId={selectedId}
             onDelete={handleDelete}
             onSelect={setSelectedId}
           />
-
           <ExportPanel annotations={annotations} labels={labels} onExport={handleExport} />
-        </div>
-
-        <LabelEditor
-          draft={draft}
-          duplicateKey={duplicateKey}
-          isCapturing={isCapturing}
-          onCapture={() => setIsCapturing(true)}
-          onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
-          onNew={handleNew}
-          onSave={handleSave}
-        />
+        </aside>
       </div>
     </AppShell>
   );
