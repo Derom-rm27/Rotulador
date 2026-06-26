@@ -1,0 +1,51 @@
+# Manual de usuario
+
+## Proposito
+
+Rotulador permite cargar un video, definir etiquetas y marcar segmentos temporales para construir un dataset.
+
+## Cargar un video
+
+1. Presione `Cargar video`.
+2. Seleccione un archivo de video desde su equipo.
+3. Use los controles de reproduccion para revisar el material.
+
+## Crear una etiqueta
+
+1. Presione `Nuevo`.
+2. Escriba el nombre de la etiqueta.
+3. Presione `Capturar tecla`.
+4. Presione la tecla o combinacion que desea usar.
+5. Seleccione un color de segmento.
+6. Mantenga la etiqueta como `Activo` si desea usarla en el rotulado.
+7. Presione `Guardar`.
+
+## Marcar una secuencia
+
+1. Ubique el video en el instante que desea anotar.
+2. Presione la tecla configurada para una etiqueta activa.
+3. El sistema registrara un segmento temporal asociado a esa etiqueta.
+4. El segmento aparecera en la linea de tiempo.
+
+## Editar una etiqueta
+
+1. Seleccione la etiqueta desde la tabla.
+2. Cambie el nombre, la tecla, el color o el estado.
+3. Presione `Guardar`.
+
+## Eliminar una etiqueta
+
+1. Ubique la etiqueta en la tabla.
+2. Presione el boton con icono de eliminar.
+3. Las anotaciones asociadas a esa etiqueta se retiraran del proyecto local.
+
+## Exportar anotaciones
+
+Use los botones `JSON` o `CSV` en el panel `Exportar dataset`. El archivo descargado contiene la etiqueta, tecla, inicio y fin de cada segmento anotado.
+
+## Reglas
+
+- Cada etiqueta debe tener un nombre.
+- Cada etiqueta debe tener una tecla asignada.
+- No se permite usar la misma tecla en dos etiquetas distintas.
+- Las etiquetas inactivas quedan guardadas, pero no generan anotaciones al presionar su tecla.
