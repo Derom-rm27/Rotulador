@@ -8,6 +8,23 @@ import { usePersistentAnnotations } from "./hooks/usePersistentAnnotations";
 import { usePersistentLabels } from "./hooks/usePersistentLabels";
 import { isEditableElement, normalizeKey } from "./utils/keyboard";
 
+const FRAME_RATE = 30;
+
+const annotationModes = {
+  frame: {
+    label: "1 fotograma",
+    seconds: 1 / FRAME_RATE,
+  },
+  fiveFrames: {
+    label: "5 fotogramas",
+    seconds: 5 / FRAME_RATE,
+  },
+  second: {
+    label: "1 segundo",
+    seconds: 1,
+  },
+};
+
 const emptyDraft = () => ({
   id: crypto.randomUUID(),
   name: "",
@@ -28,12 +45,15 @@ function App() {
   const [duration, setDuration] = useState(60);
   const [isPlaying, setIsPlaying] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
+  const [annotationMode, setAnnotationMode] = useState("fiveFrames");
 
   const addAnnotation = useCallback(
     (label) => {
       const start = Number(videoRef.current?.currentTime ?? currentTime);
       const safeDuration = Number(videoRef.current?.duration || duration || 60);
-      const end = Math.min(safeDuration, start + 1.5);
+      const stepSeconds = annotationModes[annotationMode].seconds;
+      const end = Math.min(safeDuration, start + stepSeconds);
+      const nextTime = Math.min(safeDuration, end);
 
       setAnnotations((current) => [
         ...current,
@@ -42,12 +62,16 @@ function App() {
           labelId: label.id,
           labelName: label.name,
           key: label.key,
+          mode: annotationMode,
           start: Number(start.toFixed(3)),
           end: Number(end.toFixed(3)),
         },
       ]);
+
+      if (videoRef.current) videoRef.current.currentTime = nextTime;
+      setCurrentTime(nextTime);
     },
-    [currentTime, duration, setAnnotations],
+    [annotationMode, currentTime, duration, setAnnotations],
   );
 
   useEffect(() => {
@@ -173,6 +197,7 @@ function App() {
         label_id: annotation.labelId,
         label_name: label?.name || annotation.labelName,
         key: label?.key || annotation.key,
+        mode: annotation.mode || "fiveFrames",
         start: annotation.start,
         end: annotation.end,
       };
@@ -182,9 +207,9 @@ function App() {
       format === "json"
         ? JSON.stringify({ version: "2.0.0", annotations: payload }, null, 2)
         : [
-            "label_id,label_name,key,start,end",
+            "label_id,label_name,key,mode,start,end",
             ...payload.map((item) =>
-              [item.label_id, item.label_name, item.key, item.start, item.end]
+              [item.label_id, item.label_name, item.key, item.mode, item.start, item.end]
                 .map((value) => `"${String(value).replaceAll('"', '""')}"`)
                 .join(","),
             ),
@@ -212,6 +237,8 @@ function App() {
       <div className="content-grid">
         <div className="primary-column">
           <VideoAnnotator
+            annotationMode={annotationMode}
+            annotationModes={annotationModes}
             annotations={annotations}
             currentTime={currentTime}
             duration={duration}
@@ -221,6 +248,7 @@ function App() {
             videoUrl={videoUrl}
             onClear={() => setAnnotations([])}
             onFileChange={handleFileChange}
+            onModeChange={setAnnotationMode}
             onPlayPause={handlePlayPause}
             onRemoveAnnotation={(id) => setAnnotations((current) => current.filter((item) => item.id !== id))}
             onStep={handleStep}
@@ -232,8 +260,10 @@ function App() {
             draft={draft}
             duplicateKey={duplicateKey}
             isCapturing={isCapturing}
+            canDelete={Boolean(selectedLabel)}
             onCapture={() => setIsCapturing(true)}
             onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
+            onDelete={() => selectedLabel && handleDelete(selectedLabel.id)}
             onNew={handleNew}
             onSave={handleSave}
           />

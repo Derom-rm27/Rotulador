@@ -212,6 +212,7 @@ button {
 .side-column .capture-button,
 .side-column .switch-row,
 .side-column .primary-button,
+.side-column .danger-button,
 .side-column .secondary-button {
   min-height: 34px;
 }
@@ -466,11 +467,12 @@ kbd {
 
 .editor-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
 }
 
 .primary-button,
+.danger-button,
 .secondary-button {
   display: inline-flex;
   align-items: center;
@@ -500,6 +502,19 @@ kbd {
   color: var(--text);
 }
 
+.danger-button {
+  border: 1px solid #f0cbc7;
+  background: #fff7f6;
+  color: var(--danger);
+}
+
+.danger-button:disabled {
+  cursor: not-allowed;
+  border-color: var(--border);
+  background: #f6f8f7;
+  color: #94a09d;
+}
+
 .video-workspace {
   display: grid;
   grid-template-rows: auto auto auto 46px minmax(56px, auto);
@@ -521,6 +536,33 @@ kbd {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
+}
+
+.mode-control {
+  display: inline-flex;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mode-control button {
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #afc7c2;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mode-control button.active {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .upload-button {
@@ -697,6 +739,14 @@ kbd {
   color: #afc7c2;
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+.empty-labels {
+  padding: 18px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .annotation-row {
@@ -940,6 +990,12 @@ kbd {
 
   .video-toolbar {
     flex-wrap: wrap;
+  }
+
+  .mode-control {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
   }
 
   .sample-overlay {

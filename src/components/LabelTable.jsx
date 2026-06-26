@@ -22,6 +22,13 @@ export function LabelTable({ labels, selectedId, onSelect, onDelete }) {
             </tr>
           </thead>
           <tbody>
+            {labels.length === 0 ? (
+              <tr>
+                <td className="empty-labels" colSpan="5">
+                  No hay etiquetas. Usa Nuevo para crear la primera clase del dataset.
+                </td>
+              </tr>
+            ) : null}
             {labels.map((label) => (
               <tr className={label.id === selectedId ? "selected-row" : ""} key={label.id}>
                 <td>

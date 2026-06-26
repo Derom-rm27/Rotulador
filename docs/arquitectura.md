@@ -46,10 +46,11 @@ Aplicacion web de una sola pagina, ejecutada en navegador.
 2. El usuario carga un archivo de video desde su equipo.
 3. El usuario crea o edita etiquetas de dataset.
 4. El usuario asigna una tecla o combinacion a cada etiqueta.
-5. Durante la revision del video, el usuario presiona una tecla configurada.
-6. El sistema crea un segmento anotado desde el tiempo actual.
-7. La anotacion se muestra en la linea de tiempo.
-8. El usuario exporta los segmentos en JSON o CSV.
+5. El usuario selecciona la unidad de rotulado: un fotograma, cinco fotogramas o un segundo.
+6. Durante la revision del video, el usuario presiona una tecla configurada.
+7. El sistema crea un segmento anotado desde el tiempo actual y avanza el cabezal al siguiente bloque.
+8. La anotacion se muestra en la linea de tiempo.
+9. El usuario exporta los segmentos en JSON o CSV.
 
 ## Datos principales
 

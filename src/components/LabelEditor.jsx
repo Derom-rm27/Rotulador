@@ -1,11 +1,13 @@
-import { Plus, Save } from "lucide-react";
+import { Plus, Save, Trash2 } from "lucide-react";
 
 export function LabelEditor({
+  canDelete,
   draft,
   duplicateKey,
   isCapturing,
   onChange,
   onCapture,
+  onDelete,
   onNew,
   onSave,
 }) {
@@ -66,6 +68,10 @@ export function LabelEditor({
           <button className="secondary-button" type="button" onClick={onNew}>
             <Plus size={16} />
             Nuevo
+          </button>
+          <button className="danger-button" disabled={!canDelete} type="button" onClick={onDelete}>
+            <Trash2 size={16} />
+            Eliminar
           </button>
           <button className="primary-button" disabled={!draft.name.trim() || !draft.key || duplicateKey} type="submit">
             <Save size={16} />

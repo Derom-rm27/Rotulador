@@ -22,10 +22,12 @@ Rotulador permite cargar un video, definir etiquetas y marcar segmentos temporal
 
 ## Marcar una secuencia
 
-1. Ubique el video en el instante que desea anotar.
-2. Presione la tecla configurada para una etiqueta activa.
-3. El sistema registrara un segmento temporal asociado a esa etiqueta.
-4. El segmento aparecera en la linea de tiempo.
+1. Seleccione la unidad de rotulado: `1 fotograma`, `5 fotogramas` o `1 segundo`.
+2. Ubique el video en el instante que desea anotar.
+3. Presione la tecla configurada para una etiqueta activa.
+4. El sistema registrara un segmento temporal con la unidad seleccionada.
+5. El cabezal avanzara automaticamente al siguiente bloque.
+6. El segmento aparecera en la linea de tiempo.
 
 ## Editar una etiqueta
 
@@ -35,8 +37,8 @@ Rotulador permite cargar un video, definir etiquetas y marcar segmentos temporal
 
 ## Eliminar una etiqueta
 
-1. Ubique la etiqueta en la tabla.
-2. Presione el boton con icono de eliminar.
+1. Seleccione la etiqueta desde la tabla.
+2. Presione `Eliminar` en el editor o use el icono de papelera en la tabla.
 3. Las anotaciones asociadas a esa etiqueta se retiraran del proyecto local.
 
 ## Exportar anotaciones

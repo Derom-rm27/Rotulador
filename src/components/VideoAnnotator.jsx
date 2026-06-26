@@ -2,13 +2,16 @@ import { FileVideo, Pause, Play, SkipBack, SkipForward, Upload } from "lucide-re
 
 function formatTime(seconds) {
   const safeSeconds = Number.isFinite(seconds) ? seconds : 0;
-  const minutes = Math.floor(safeSeconds / 60);
-  const remaining = Math.floor(safeSeconds % 60);
-  const millis = Math.floor((safeSeconds % 1) * 1000);
+  const totalMillis = Math.round(safeSeconds * 1000);
+  const minutes = Math.floor(totalMillis / 60000);
+  const remaining = Math.floor((totalMillis % 60000) / 1000);
+  const millis = totalMillis % 1000;
   return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}.${String(millis).padStart(3, "0")}`;
 }
 
 export function VideoAnnotator({
+  annotationMode,
+  annotationModes,
   annotations,
   currentTime,
   duration,
@@ -16,6 +19,7 @@ export function VideoAnnotator({
   labels,
   onClear,
   onFileChange,
+  onModeChange,
   onPlayPause,
   onRemoveAnnotation,
   onStep,
@@ -30,6 +34,18 @@ export function VideoAnnotator({
           Cargar video
           <input accept="video/*" type="file" onChange={onFileChange} />
         </label>
+        <div className="mode-control" aria-label="Unidad de rotulado">
+          {Object.entries(annotationModes).map(([value, mode]) => (
+            <button
+              className={annotationMode === value ? "active" : ""}
+              key={value}
+              type="button"
+              onClick={() => onModeChange(value)}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
         <div className="timecode">{formatTime(currentTime)}</div>
       </div>
 
@@ -88,7 +104,9 @@ export function VideoAnnotator({
           <button onClick={onClear}>Limpiar</button>
         </div>
         {annotations.length === 0 ? (
-          <p>No hay segmentos registrados. Presiona una tecla configurada para crear una anotacion.</p>
+          <p>
+            Tecla de etiqueta = marca {annotationModes[annotationMode].label} y avanza al siguiente bloque.
+          </p>
         ) : (
           annotations
             .slice(-5)
