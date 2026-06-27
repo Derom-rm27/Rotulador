@@ -22,12 +22,19 @@ Rotulador permite cargar un video, definir etiquetas y marcar segmentos temporal
 
 ## Marcar una secuencia
 
-1. Seleccione la unidad de rotulado: `1 fotograma`, `5 fotogramas` o `1 segundo`.
-2. Ubique el video en el instante que desea anotar.
-3. Presione la tecla configurada para una etiqueta activa.
-4. El sistema registrara un segmento temporal con la unidad seleccionada.
-5. El cabezal avanzara automaticamente al siguiente bloque.
-6. El segmento aparecera en la linea de tiempo.
+1. Indique el FPS del video en el campo `FPS`.
+2. Seleccione la unidad de rotulado: `1 fotograma`, `5 fotogramas` o `1 segundo`.
+3. Ubique el video en el instante que desea anotar.
+4. Presione la tecla configurada para una etiqueta activa.
+5. El sistema registrara un segmento temporal con la unidad seleccionada.
+6. El cabezal avanzara automaticamente al siguiente bloque.
+7. El segmento aparecera en la linea de tiempo.
+
+El exportador incluye segundos y fotogramas. Por ejemplo, si el video esta a 30 FPS, el segundo `1.000` corresponde al fotograma `30`.
+
+## Corregir el ultimo rotulado
+
+Presione `Delete` para borrar la ultima anotacion registrada. Tambien puede usar el boton `Borrar ultimo` y cambiar la tecla asignada desde el control `Tecla: Delete`.
 
 ## Editar una etiqueta
 

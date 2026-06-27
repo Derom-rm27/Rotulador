@@ -1,4 +1,4 @@
-import { FileVideo, Pause, Play, SkipBack, SkipForward, Upload } from "lucide-react";
+import { FileVideo, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 
 function formatTime(seconds) {
   const safeSeconds = Number.isFinite(seconds) ? seconds : 0;
@@ -15,25 +15,30 @@ export function VideoAnnotator({
   annotations,
   currentTime,
   duration,
+  fps,
+  isCapturingUndoKey,
   isPlaying,
   labels,
   onClear,
-  onFileChange,
+  onCaptureUndoKey,
+  onDeleteLastAnnotation,
+  onFpsChange,
   onModeChange,
   onPlayPause,
   onRemoveAnnotation,
   onStep,
+  undoKey,
+  videoName,
   videoRef,
   videoUrl,
 }) {
   return (
     <section className="video-workspace" aria-label="Rotulador de secuencias de video">
       <div className="video-toolbar">
-        <label className="upload-button">
-          <Upload size={16} />
-          Cargar video
-          <input accept="video/*" type="file" onChange={onFileChange} />
-        </label>
+        <div className="video-name">
+          <span>Video</span>
+          <strong>{videoName || "Sin video seleccionado"}</strong>
+        </div>
         <div className="mode-control" aria-label="Unidad de rotulado">
           {Object.entries(annotationModes).map(([value, mode]) => (
             <button
@@ -47,6 +52,17 @@ export function VideoAnnotator({
           ))}
         </div>
         <div className="timecode">{formatTime(currentTime)}</div>
+        <label className="fps-control">
+          FPS
+          <input
+            min="1"
+            max="240"
+            step="0.001"
+            type="number"
+            value={fps}
+            onChange={(event) => onFpsChange(event.target.value)}
+          />
+        </label>
       </div>
 
       <div className="video-stage">
@@ -57,20 +73,20 @@ export function VideoAnnotator({
             <img alt="Fotograma de ejemplo para rotulado de video" src="/sample-video-frame.png" />
             <div className="sample-overlay">
               <FileVideo size={24} />
-              <span>Carga un video para iniciar el rotulado</span>
+              <span>Selecciona una carpeta de videos desde el panel izquierdo</span>
             </div>
           </div>
         )}
       </div>
 
       <div className="transport">
-        <button aria-label="Retroceder un cuadro" onClick={() => onStep(-1 / 30)}>
+        <button type="button" aria-label="Retroceder un cuadro" onClick={() => onStep(-1 / 30)}>
           <SkipBack size={17} />
         </button>
-        <button className="play-button" aria-label="Reproducir o pausar" onClick={onPlayPause}>
+        <button className="play-button" type="button" aria-label="Reproducir o pausar" onClick={onPlayPause}>
           {isPlaying ? <Pause size={18} /> : <Play size={18} />}
         </button>
-        <button aria-label="Avanzar un cuadro" onClick={() => onStep(1 / 30)}>
+        <button type="button" aria-label="Avanzar un cuadro" onClick={() => onStep(1 / 30)}>
           <SkipForward size={17} />
         </button>
         <span>{formatTime(duration)}</span>
@@ -101,7 +117,16 @@ export function VideoAnnotator({
       <div className="annotation-list">
         <div className="annotation-heading">
           <strong>Secuencias anotadas</strong>
-          <button onClick={onClear}>Limpiar</button>
+          <div className="annotation-actions">
+          <button type="button" disabled={annotations.length === 0} onClick={onDeleteLastAnnotation}>
+              <RotateCcw size={14} />
+              Borrar ultimo
+            </button>
+            <button className="undo-key-button" type="button" onClick={onCaptureUndoKey}>
+              {isCapturingUndoKey ? "Presiona tecla..." : `Tecla: ${undoKey}`}
+            </button>
+            <button type="button" onClick={onClear}>Limpiar</button>
+          </div>
         </div>
         {annotations.length === 0 ? (
           <p>
@@ -113,12 +138,19 @@ export function VideoAnnotator({
             .reverse()
             .map((annotation) => {
               const label = labels.find((item) => item.id === annotation.labelId);
+              const annotationFps = Number(annotation.fps || fps || 30);
+              const startFrame = Number.isFinite(annotation.startFrame)
+                ? annotation.startFrame
+                : Math.round(annotation.start * annotationFps);
+              const endFrame = Number.isFinite(annotation.endFrame)
+                ? annotation.endFrame
+                : Math.round(annotation.end * annotationFps);
               return (
                 <div className="annotation-row" key={annotation.id}>
                   <span className="color-dot" style={{ background: label?.color }} />
                   <span>{label?.name || "Etiqueta eliminada"}</span>
                   <code>
-                    {formatTime(annotation.start)} - {formatTime(annotation.end)}
+                    {formatTime(annotation.start)} - {formatTime(annotation.end)} | F{startFrame}-F{endFrame}
                   </code>
                 </div>
               );

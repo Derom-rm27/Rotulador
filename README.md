@@ -33,6 +33,8 @@ Rotulador es una aplicacion web para rotular secuencias de video y construir dat
 - Creacion de segmentos anotados desde el teclado.
 - Rotulado por `1 fotograma`, `5 fotogramas` o `1 segundo`.
 - Avance automatico del cabezal despues de cada rotulado.
+- Borrado de la ultima anotacion con tecla configurable, por defecto `Delete`.
+- Configuracion del FPS del video para exportar rangos por tiempo y por fotograma.
 - Visualizacion de segmentos en una linea de tiempo.
 - Eliminacion de segmentos anotados.
 - Exportacion de anotaciones en JSON y CSV.

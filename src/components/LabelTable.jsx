@@ -32,7 +32,7 @@ export function LabelTable({ labels, selectedId, onSelect, onDelete }) {
             {labels.map((label) => (
               <tr className={label.id === selectedId ? "selected-row" : ""} key={label.id}>
                 <td>
-                  <button className="row-title" onClick={() => onSelect(label.id)}>
+                  <button className="row-title" type="button" onClick={() => onSelect(label.id)}>
                     {label.name}
                   </button>
                 </td>
@@ -52,10 +52,10 @@ export function LabelTable({ labels, selectedId, onSelect, onDelete }) {
                 </td>
                 <td>
                   <div className="row-actions">
-                    <button aria-label={`Editar ${label.name}`} onClick={() => onSelect(label.id)}>
+                    <button type="button" aria-label={`Editar ${label.name}`} onClick={() => onSelect(label.id)}>
                       <Edit3 size={16} />
                     </button>
-                    <button aria-label={`Eliminar ${label.name}`} onClick={() => onDelete(label.id)}>
+                    <button type="button" aria-label={`Eliminar ${label.name}`} onClick={() => onDelete(label.id)}>
                       <Trash2 size={16} />
                     </button>
                   </div>

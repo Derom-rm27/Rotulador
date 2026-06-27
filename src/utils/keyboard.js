@@ -4,6 +4,8 @@ const DISPLAY_NAMES = {
   ArrowDown: "Flecha abajo",
   ArrowLeft: "Flecha izquierda",
   ArrowRight: "Flecha derecha",
+  Delete: "Delete",
+  Backspace: "Backspace",
   Escape: "Esc",
 };
 
@@ -29,4 +31,16 @@ export function normalizeKey(event) {
 export function isEditableElement(target) {
   const tagName = target?.tagName?.toLowerCase();
   return tagName === "input" || tagName === "textarea" || target?.isContentEditable;
+}
+
+export function isInteractiveElement(target) {
+  const tagName = target?.tagName?.toLowerCase();
+  return (
+    isEditableElement(target) ||
+    tagName === "button" ||
+    tagName === "select" ||
+    tagName === "option" ||
+    tagName === "label" ||
+    target?.closest?.("button,a,label,select,[role='button']")
+  );
 }

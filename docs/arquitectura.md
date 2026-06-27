@@ -74,8 +74,11 @@ Anotacion:
   "labelId": "label-vehiculo",
   "labelName": "Vehiculo",
   "key": "1",
+  "fps": 30,
   "start": 12.4,
-  "end": 13.9
+  "end": 13.9,
+  "startFrame": 372,
+  "endFrame": 417
 }
 ```
 
@@ -87,3 +90,4 @@ Anotacion:
 - La captura de teclado soporta teclas simples y combinaciones como `Ctrl+Shift+A`.
 - La validacion evita que dos etiquetas compartan la misma tecla.
 - El formato JSON conserva estructura y metadatos; CSV facilita uso en hojas de calculo o pipelines simples.
+- El FPS configurado por el usuario se usa para exportar `start_frame` y `end_frame` junto con los tiempos en segundos.
